@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dol6rx0f03xf8"]
+
+[ext_resource type="Texture2D" uid="uid://c55sy4x4pckm7" path="res://resources/US_AbosuluteResolve.jpg" id="1_lbu0d"]
+
+[node name="Preview" type="Node" unique_id=1430820408]
+
+[node name="GUI" type="Control" parent="." unique_id=126644855]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="TextureRect" parent="GUI" unique_id=1332974994]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_lbu0d")
+
+[node name="DialogBox" type="Control" parent="GUI" unique_id=1185157845]
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 810.0
+offset_right = 52.0
+offset_bottom = 810.0
+
+[node name="Box" type="Panel" parent="GUI/DialogBox" unique_id=805338645]
+layout_mode = 0
+offset_right = 1824.0
+offset_bottom = 225.0
+
+[node name="BoxName" type="Label" parent="GUI/DialogBox" unique_id=1243365304]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 5.0
+offset_right = 270.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 24
+text = "Name"
+resize_font_to_fit = true
+minimum_font_size = 24
+
+[node name="DialogText" type="RichTextLabel" parent="GUI/DialogBox" unique_id=1654981718]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 45.0
+offset_right = 1778.8
+offset_bottom = 210.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Example Text"
+fit_content = true
+scroll_active = false
+
+[node name="Node2D" type="Node2D" parent="." unique_id=310107509]

@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://dx3p41o306k6c"]
+
+[ext_resource type="Texture2D" uid="uid://bdkucveg2vt07" path="res://resources/icons/CD.png" id="1_b1cmn"]
+[ext_resource type="Texture2D" uid="uid://ngjf6rlckbup" path="res://resources/icons/CatHead.png" id="2_q68jb"]
+[ext_resource type="Texture2D" uid="uid://s6dilnt44mux" path="res://resources/icons/Letter.png" id="2_xg7d5"]
+[ext_resource type="Texture2D" uid="uid://cf4i3ugc5c5wd" path="res://resources/icons/Pencil.png" id="3_5tm2q"]
+[ext_resource type="Texture2D" uid="uid://cno6hxd18tsiu" path="res://resources/icons/Hammer.png" id="3_eqbpn"]
+[ext_resource type="Texture2D" uid="uid://bljsiemcpj1io" path="res://resources/icons/Monitor.png" id="3_xg7d5"]
+[ext_resource type="Texture2D" uid="uid://wqhj5krjay28" path="res://resources/icons/Book.png" id="4_eqbpn"]
+[ext_resource type="Texture2D" uid="uid://bisxgc5qqd06d" path="res://resources/icons/Download.png" id="4_j8y2p"]
+[ext_resource type="Texture2D" uid="uid://di7lxe8d14yup" path="res://resources/icons/FloppyDisk.png" id="5_o435n"]
+[ext_resource type="Texture2D" uid="uid://bj1vlxuswdkpv" path="res://resources/icons/Cloud.png" id="8_o435n"]
+[ext_resource type="Texture2D" uid="uid://crfcx668wsype" path="res://resources/icons/MagnifyingGlass.png" id="10_sdh1e"]
+[ext_resource type="Texture2D" uid="uid://dapw21r2pw074" path="res://resources/icons/Sun.png" id="11_2w0at"]
+[ext_resource type="Texture2D" uid="uid://1akrvie7lu5a" path="res://resources/icons/Info.png" id="12_2w0at"]
+[ext_resource type="Texture2D" uid="uid://b7q00dtlqmst1" path="res://resources/icons/Document.png" id="13_5tdu1"]
+[ext_resource type="Texture2D" uid="uid://bcrkk2afm54l3" path="res://resources/icons/Team.png" id="14_q8l03"]
+[ext_resource type="Texture2D" uid="uid://c55sy4x4pckm7" path="res://resources/US_AbosuluteResolve.jpg" id="16_5tdu1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2w0at"]
+bg_color = Color(0.09019608, 0.09019608, 0.09019608, 1)
+
+[node name="Editor" type="Node" unique_id=1723634521]
+
+[node name="UI" type="Control" parent="." unique_id=847526985]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=893859121]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.072842635, 0.072842635, 0.072842635, 1)
+
+[node name="Options" type="HBoxContainer" parent="UI" unique_id=2018297550]
+texture_filter = 1
+layout_mode = 0
+offset_left = 5.0
+offset_right = 1920.0
+offset_bottom = 36.0
+
+[node name="Projects" type="MenuButton" parent="UI/Options" unique_id=1593797896]
+layout_mode = 2
+text = "Events"
+icon = ExtResource("1_b1cmn")
+switch_on_hover = true
+item_count = 4
+popup/item_0/text = "Open Folder"
+popup/item_0/icon = ExtResource("2_xg7d5")
+popup/item_0/id = 0
+popup/item_1/text = "New Event"
+popup/item_1/icon = ExtResource("3_5tm2q")
+popup/item_1/id = 1
+popup/item_2/text = "Import Event"
+popup/item_2/icon = ExtResource("4_j8y2p")
+popup/item_2/id = 2
+popup/item_3/text = "Export Event"
+popup/item_3/icon = ExtResource("5_o435n")
+popup/item_3/id = 3
+
+[node name="Resources" type="MenuButton" parent="UI/Options" unique_id=1286718175]
+layout_mode = 2
+text = "Resources"
+icon = ExtResource("3_eqbpn")
+switch_on_hover = true
+item_count = 3
+popup/item_0/text = "New Sprite"
+popup/item_0/icon = ExtResource("2_q68jb")
+popup/item_0/id = 0
+popup/item_1/text = "New background"
+popup/item_1/icon = ExtResource("8_o435n")
+popup/item_1/id = 1
+popup/item_2/text = "Import Sprites"
+popup/item_2/icon = ExtResource("4_j8y2p")
+popup/item_2/id = 2
+
+[node name="View" type="MenuButton" parent="UI/Options" unique_id=40174406]
+layout_mode = 2
+text = "View"
+icon = ExtResource("3_xg7d5")
+switch_on_hover = true
+item_count = 2
+popup/item_0/text = "Change Preview Scale"
+popup/item_0/icon = ExtResource("10_sdh1e")
+popup/item_0/id = 0
+popup/item_1/text = "Dark/Light Mode"
+popup/item_1/icon = ExtResource("11_2w0at")
+popup/item_1/id = 1
+
+[node name="Help" type="MenuButton" parent="UI/Options" unique_id=1567294386]
+layout_mode = 2
+text = "Help"
+icon = ExtResource("4_eqbpn")
+switch_on_hover = true
+item_count = 3
+popup/item_0/text = "General Info"
+popup/item_0/icon = ExtResource("12_2w0at")
+popup/item_0/id = 0
+popup/item_1/text = "Recomendations"
+popup/item_1/icon = ExtResource("13_5tdu1")
+popup/item_1/id = 1
+popup/item_2/text = "github Docs"
+popup/item_2/icon = ExtResource("14_q8l03")
+popup/item_2/id = 2
+
+[node name="VSplit" type="VSplitContainer" parent="UI" unique_id=1956019770]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+split_offsets = PackedInt32Array(726)
+split_offset = 726
+
+[node name="HSplit" type="HSplitContainer" parent="UI/VSplit" unique_id=1969736631]
+layout_mode = 2
+split_offsets = PackedInt32Array(306, 0)
+split_offset = 306
+
+[node name="EventPanel" type="PanelContainer" parent="UI/VSplit/HSplit" unique_id=1439527738]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2w0at")
+
+[node name="PreviewAspectRatio" type="AspectRatioContainer" parent="UI/VSplit/HSplit" unique_id=908349989]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/VSplit/HSplit/PreviewAspectRatio" unique_id=1286827219]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer" unique_id=1198581840]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="Preview" type="Node" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport" unique_id=1430820408]
+
+[node name="GUI" type="Control" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview" unique_id=126644855]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.667, 0.667)
+
+[node name="Background" type="TextureRect" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI" unique_id=1332974994]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1200.0
+texture = ExtResource("16_5tdu1")
+
+[node name="DialogBox" type="Control" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI" unique_id=1185157845]
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 810.0
+offset_right = 52.0
+offset_bottom = 810.0
+
+[node name="Box" type="Panel" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI/DialogBox" unique_id=805338645]
+layout_mode = 0
+offset_right = 1824.0
+offset_bottom = 225.0
+
+[node name="BoxName" type="Label" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI/DialogBox" unique_id=1243365304]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 5.0
+offset_right = 270.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 24
+text = "Name"
+resize_font_to_fit = true
+minimum_font_size = 24
+
+[node name="DialogText" type="RichTextLabel" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI/DialogBox" unique_id=1654981718]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 45.0
+offset_right = 1778.8
+offset_bottom = 210.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Example Text"
+fit_content = true
+scroll_active = false
+
+[node name="Node2D" type="Node2D" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview" unique_id=310107509]
+
+[node name="ToolsPanel" type="PanelContainer" parent="UI/VSplit" unique_id=1842006974]
+layout_mode = 2
+
+[node name="ToolBar" type="TabContainer" parent="UI/VSplit/ToolsPanel" unique_id=238764332]
+layout_mode = 2
+current_tab = 0
+
+[node name="Dialogue" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1208158072]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Sprites" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1249450635]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Backgrounds" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=342176031]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1889697481]
+
+[node name="Camera2D" type="Camera2D" parent="Node2D" unique_id=1249503060]
+anchor_mode = 0

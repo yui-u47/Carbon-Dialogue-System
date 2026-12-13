@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b46hfuqjd8crv"]
+
+[ext_resource type="Script" uid="uid://ydhqrm4oqcdv" path="res://scripts/holder.gd" id="1_c11r1"]
+
+[node name="Holder" type="Node2D" unique_id=1935532114]
+script = ExtResource("1_c11r1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1786720527]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=259212623]
+visible = false
+frame_progress = 0.035190847
