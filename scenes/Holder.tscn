@@ -6,6 +6,7 @@
 script = ExtResource("1_c11r1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1786720527]
+visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=259212623]
 visible = false

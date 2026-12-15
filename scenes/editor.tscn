@@ -19,9 +19,32 @@
 [ext_resource type="Texture2D" uid="uid://cticfv26uaev7" path="res://resources/icons/Enter.png" id="16_0u1f5"]
 [ext_resource type="Texture2D" uid="uid://c55sy4x4pckm7" path="res://resources/US_AbosuluteResolve.jpg" id="16_5tdu1"]
 [ext_resource type="Texture2D" uid="uid://dttbmqk2qtolc" path="res://resources/icons/Exit.png" id="17_8g6du"]
+[ext_resource type="Texture2D" uid="uid://d0bmbpnoq1dev" path="res://resources/icons/Enter2.png" id="20_aa8l6"]
+[ext_resource type="Texture2D" uid="uid://by2ed22sff2lh" path="res://resources/icons/Power.png" id="21_k1sck"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2w0at"]
-bg_color = Color(0.09019608, 0.09019608, 0.09019608, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jiep"]
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.39607844, 0.39607844, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1sck"]
+bg_color = Color(0.07284262, 0.072842635, 0.072842576, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39688924, 0.3968893, 0.396889, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Editor" type="Node" unique_id=1723634521]
 script = ExtResource("1_8g6du")
@@ -125,7 +148,7 @@ split_offset = 306
 
 [node name="EventPanel" type="PanelContainer" parent="UI/VSplit/HSplit" unique_id=1439527738]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_2w0at")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4jiep")
 
 [node name="VSplitContainer" type="VSplitContainer" parent="UI/VSplit/HSplit/EventPanel" unique_id=653057838]
 layout_mode = 2
@@ -222,10 +245,9 @@ layout_mode = 2
 
 [node name="ToolBar" type="TabContainer" parent="UI/VSplit/ToolsPanel" unique_id=238764332]
 layout_mode = 2
-current_tab = 1
+current_tab = 0
 
 [node name="Dialogue" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1208158072]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -342,112 +364,259 @@ offset_bottom = 198.0
 placeholder_text = "Your Amazing Dialogue Goes Here..."
 
 [node name="Sprites" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1249450635]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="MicellaniousEdit" type="ScrollContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites" unique_id=1795333385]
+[node name="SpriteOptions" type="ScrollContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites" unique_id=1795333385]
 layout_mode = 0
 offset_right = 398.0
 offset_bottom = 275.0
 
-[node name="MicellaniousVBox" type="VBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit" unique_id=44762272]
+[node name="SpriteOptionsVBox" type="VBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions" unique_id=44762272]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="SpritePositionHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox" unique_id=1895364920]
+[node name="SpriteSelectionHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=345054768]
+layout_mode = 2
+theme_override_constants/separation = 235
+
+[node name="SpriteSelection" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteSelectionHBox" unique_id=198728919]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+text = "Sprite Selection"
+
+[node name="SpriteSelectionButton" type="OptionButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteSelectionHBox" unique_id=916134436]
+layout_mode = 2
+
+[node name="SpritePositionHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=1895364920]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(4, 0)
 theme_override_constants/separation = 88
 
-[node name="SpritePosition" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/SpritePositionHBox" unique_id=1511785514]
+[node name="SpritePosition" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox" unique_id=1511785514]
 layout_mode = 2
 text = "Sprite Position X"
 
-[node name="SliderControl" type="Control" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/SpritePositionHBox" unique_id=638081498]
+[node name="SliderControl" type="Control" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox" unique_id=638081498]
 layout_mode = 2
 
-[node name="SpritePositionSlider" type="HSlider" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/SpritePositionHBox/SliderControl" unique_id=1592223374]
+[node name="SpritePositionSlider" type="HSlider" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SliderControl" unique_id=1592223374]
+unique_name_in_owner = true
 layout_mode = 0
+offset_left = -10.0
 offset_top = 8.0
-offset_right = 97.0
+offset_right = 87.0
 offset_bottom = 24.0
 max_value = 1920.0
 value = 960.0
 ticks_position = 3
 
-[node name="SpritePositionSpinBox" type="SpinBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/SpritePositionHBox" unique_id=1628839800]
+[node name="SpritePositionSpinBox" type="SpinBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox" unique_id=1628839800]
+unique_name_in_owner = true
 layout_mode = 2
 max_value = 1920.0
 value = 960.0
+suffix = "px"
 
-[node name="PanelPositionHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox" unique_id=345054768]
+[node name="SpriteFilterHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=622804265]
 layout_mode = 2
-theme_override_constants/separation = 188
+theme_override_constants/separation = 218
 
-[node name="PanelPosition" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/PanelPositionHBox" unique_id=198728919]
+[node name="SpriteFilter" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox" unique_id=903276]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(4, 0)
-text = "Panel Position"
+text = "Sprite Filter"
 
-[node name="PanelPositionOptionButton" type="OptionButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/PanelPositionHBox" unique_id=916134436]
+[node name="SpriteFiltercControl" type="Control" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox" unique_id=294109812]
 layout_mode = 2
-selected = 0
-item_count = 3
-popup/item_0/text = "Bottom"
+
+[node name="SpriteFilterColorPicker" type="ColorPickerButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox/SpriteFiltercControl" unique_id=1643324528]
+layout_mode = 0
+offset_right = 73.0
+offset_bottom = 24.0
+
+[node name="CheckBox" type="CheckBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox/SpriteFiltercControl" unique_id=1002720445]
+layout_mode = 0
+offset_left = -26.0
+offset_right = -2.0
+offset_bottom = 24.0
+
+[node name="SpriteAnimationHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=2146504561]
+layout_mode = 2
+theme_override_constants/separation = 204
+
+[node name="Animation" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteAnimationHBox" unique_id=662012634]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+text = "Animation"
+
+[node name="AnimationSelector" type="OptionButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteAnimationHBox" unique_id=1826512174]
+layout_mode = 2
+item_count = 7
+popup/item_0/text = "Dim In"
 popup/item_0/id = 0
-popup/item_1/text = "Center"
+popup/item_1/text = "Dim Out"
 popup/item_1/id = 1
-popup/item_2/text = "Top"
-popup/item_2/id = 2
+popup/item_2/text = "Fade Out"
+popup/item_2/id = 3
+popup/item_3/text = "Fade In"
+popup/item_3/id = 4
+popup/item_4/text = "Surprise"
+popup/item_4/id = 2
+popup/item_5/text = "Dance"
+popup/item_5/id = 5
+popup/item_6/text = "Slide"
+popup/item_6/id = 6
 
-[node name="TextColorHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox" unique_id=622804265]
+[node name="AnimationSettingsFoldable" type="FoldableContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=1446142935]
 layout_mode = 2
-theme_override_constants/separation = 203
+folded = true
+title = "Animation Arguments"
 
-[node name="TextColor" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/TextColorHBox" unique_id=903276]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(4, 0)
-text = "Text Color"
-
-[node name="ColorPickerButton" type="ColorPickerButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/TextColorHBox" unique_id=1643324528]
-layout_mode = 2
-
-[node name="TextSizeHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox" unique_id=2146504561]
-layout_mode = 2
-theme_override_constants/separation = 150
-
-[node name="TextSize" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/TextSizeHBox" unique_id=662012634]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(4, 0)
-text = "Text Size"
-
-[node name="SpinBox" type="SpinBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/TextSizeHBox" unique_id=1332768708]
+[node name="AnimationSettingsVBox" type="VBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable" unique_id=156385477]
+visible = false
 layout_mode = 2
 
-[node name="AnimationTool" type="Control" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites" unique_id=1579771313]
+[node name="DelayHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable/AnimationSettingsVBox" unique_id=1343877090]
+layout_mode = 2
+theme_override_constants/separation = 259
+
+[node name="Delay" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable/AnimationSettingsVBox/DelayHBox" unique_id=1261556958]
+layout_mode = 2
+text = "Delay"
+
+[node name="DelaySpinBox" type="SpinBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable/AnimationSettingsVBox/DelayHBox" unique_id=1572533824]
+layout_mode = 2
+suffix = "ms"
+
+[node name="ArgumentsHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable/AnimationSettingsVBox" unique_id=1232540585]
+layout_mode = 2
+theme_override_constants/separation = 243
+
+[node name="SlideTo" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable/AnimationSettingsVBox/ArgumentsHBox" unique_id=2102824849]
+layout_mode = 2
+text = "Slide To"
+
+[node name="SlideSpinBox" type="SpinBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/AnimationSettingsFoldable/AnimationSettingsVBox/ArgumentsHBox" unique_id=2013259099]
+layout_mode = 2
+suffix = "px"
+
+[node name="SpriteManager" type="Control" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites" unique_id=1579771313]
 anchors_preset = 0
 offset_left = 398.0
 offset_right = 1920.0
 offset_bottom = 275.0
+
+[node name="Sprite" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager" unique_id=335059904]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 97.0
+offset_bottom = 31.0
+text = "Sprites"
+
+[node name="SpriteManagerPanel" type="PanelContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager" unique_id=2014498827]
+layout_mode = 0
+offset_top = 39.0
+offset_right = 448.0
+offset_bottom = 244.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1sck")
+
+[node name="SpriteManagerGrid" type="GridContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager/SpriteManagerPanel" unique_id=2090248336]
+layout_mode = 2
+
+[node name="AddButton" type="Button" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager" unique_id=788521568]
+texture_filter = 1
+layout_mode = 0
+offset_left = 218.0
+offset_top = 244.0
+offset_right = 448.0
+offset_bottom = 275.0
+text = "Add"
+icon = ExtResource("20_aa8l6")
+
+[node name="RemoveButton" type="Button" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager" unique_id=1876041895]
+texture_filter = 1
+layout_mode = 0
+offset_top = 244.0
+offset_right = 218.0
+offset_bottom = 275.0
+text = "Delete"
+icon = ExtResource("21_k1sck")
 
 [node name="Backgrounds" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=342176031]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Translation" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=861992875]
-visible = false
+[node name="BackgroundOptions" type="ScrollContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds" unique_id=285284411]
+layout_mode = 0
+offset_right = 398.0
+offset_bottom = 275.0
+
+[node name="BackgroundOptionsVBox" type="VBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions" unique_id=530778012]
 layout_mode = 2
-metadata/_tab_index = 3
+
+[node name="ResourceHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox" unique_id=521079385]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+theme_override_constants/separation = 189
+
+[node name="Resource" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/ResourceHBox" unique_id=71849191]
+layout_mode = 2
+text = "Background Resource"
+
+[node name="ResourceSelectionButton" type="OptionButton" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/ResourceHBox" unique_id=1424427204]
+layout_mode = 2
+
+[node name="FilterHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox" unique_id=468888859]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+theme_override_constants/separation = 186
+
+[node name="Filter" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/FilterHBox" unique_id=611698000]
+layout_mode = 2
+text = "Backgrouind Filter"
+
+[node name="FilterColorControl" type="Control" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/FilterHBox" unique_id=778697090]
+layout_mode = 2
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/FilterHBox/FilterColorControl" unique_id=1677350432]
+layout_mode = 0
+offset_left = -6.0
+offset_right = 67.0
+offset_bottom = 24.0
+
+[node name="ScaleHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox" unique_id=817122589]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
+theme_override_constants/separation = 191
+
+[node name="Scale" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/ScaleHBox" unique_id=2058017697]
+layout_mode = 2
+text = "Bacgrond Scale"
+
+[node name="BacgroundScaleSpinBox" type="SpinBox" parent="UI/VSplit/ToolsPanel/ToolBar/Backgrounds/BackgroundOptions/BackgroundOptionsVBox/ScaleHBox" unique_id=1322279641]
+layout_mode = 2
+max_value = 10.0
+step = 0.1
+value = 1.0
+prefix = "x"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1889697481]
 
 [node name="Camera2D" type="Camera2D" parent="Node2D" unique_id=1249503060]
 anchor_mode = 0
 
-[connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/SpritePositionHBox/SliderControl/SpritePositionSlider" to="." method="_on_h_slider_value_changed"]
-[connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/MicellaniousEdit/MicellaniousVBox/SpritePositionHBox/SpritePositionSpinBox" to="." method="_on_spin_box_value_changed"]
+[connection signal="pressed" from="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer/DeleteEventButton" to="." method="_on_delete_event_button_pressed"]
+[connection signal="pressed" from="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer/AddEventButton" to="." method="_on_add_event_button_pressed"]
+[connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SliderControl/SpritePositionSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SpritePositionSpinBox" to="." method="_on_spin_box_value_changed"]
