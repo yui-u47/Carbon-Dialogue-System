@@ -378,3 +378,22 @@ func _format_row(cells: Array[String], widths: Array[int]) -> String:
 	for i in range(cells.size()):
 		parts.append(cells[i].rpad(widths[i] + 2))
 	return "".join(parts)
+	
+func append_row(row: Series, index_label: Variant = null) -> void:
+	if columns.is_empty():
+		for col_label in row.index:
+			var c := str(col_label)
+			columns.append(c)
+			_data[c] = []
+
+	var label: Variant = index_label
+	if label == null:
+		if not row.name.is_empty():
+			label = row.name
+		else:
+			label = index.size()
+
+	index.append(label)
+	for c in columns:
+		var pos: int = row.index.find(c)
+		_data[c].append(row.values[pos] if pos != -1 else null)

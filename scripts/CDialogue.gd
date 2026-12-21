@@ -1,7 +1,24 @@
 class_name CDialogue
 
-func _init(path:String) -> void:
+var CONTEXT:DataFrame
+
+func _init(path:String="") -> void:
+	if path == "":
+		CONTEXT =DataFrame.new({
+			"DIALOG_NAME":[],
+			"DIALOG_TEXT":[],
+			"BACKGROUND":[],
+			"SPRITES":[]
+		})
+	elif FileAccess.file_exists(path):
+		CONTEXT = DataFrame.read_csv(path)
+	else:
+		push_error("File does not exist or not found at: " + path)
+
+func Play(fatherNode:Node) -> void:
 	pass
+
+
 
 func _LoadJson(path: String):
 	if not FileAccess.file_exists(path):

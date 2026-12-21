@@ -188,3 +188,11 @@ func _to_string() -> String:
 	else:
 		lines.append("dtype: %s" % dtype)
 	return "\n".join(lines)
+
+func set_at(label: Variant, val: Variant) -> void:
+	var pos: int = index.find(label)
+	if pos != -1:
+		values[pos] = val
+	else:
+		index.append(label)
+		values.append(val)

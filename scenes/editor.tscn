@@ -152,11 +152,18 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4jiep")
 
 [node name="VSplitContainer" type="VSplitContainer" parent="UI/VSplit/HSplit/EventPanel" unique_id=653057838]
 layout_mode = 2
-split_offsets = PackedInt32Array(653, 0)
-split_offset = 653
+split_offsets = PackedInt32Array(674)
+split_offset = 674
 
-[node name="EventGrid" type="GridContainer" parent="UI/VSplit/HSplit/EventPanel/VSplitContainer" unique_id=29610239]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/VSplit/HSplit/EventPanel/VSplitContainer" unique_id=1333548404]
 layout_mode = 2
+
+[node name="EventGrid" type="GridContainer" parent="UI/VSplit/HSplit/EventPanel/VSplitContainer/ScrollContainer" unique_id=29610239]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/h_separation = 35
+theme_override_constants/v_separation = 5
 columns = 5
 
 [node name="PanelContainer" type="PanelContainer" parent="UI/VSplit/HSplit/EventPanel/VSplitContainer" unique_id=572264726]
@@ -170,11 +177,13 @@ split_offset = 153
 
 [node name="DeleteEventButton" type="Button" parent="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer" unique_id=123260200]
 layout_mode = 2
+focus_mode = 0
 icon = ExtResource("17_8g6du")
 icon_alignment = 1
 
 [node name="AddEventButton" type="Button" parent="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer" unique_id=1437759170]
 layout_mode = 2
+focus_mode = 0
 icon = ExtResource("16_0u1f5")
 icon_alignment = 1
 
@@ -199,6 +208,7 @@ offset_bottom = 40.0
 scale = Vector2(0.667, 0.667)
 
 [node name="Background" type="TextureRect" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI" unique_id=1332974994]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1200.0
@@ -217,6 +227,7 @@ offset_right = 1824.0
 offset_bottom = 225.0
 
 [node name="BoxName" type="Label" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI/DialogBox" unique_id=1243365304]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 15.0
 offset_top = 5.0
@@ -228,6 +239,7 @@ resize_font_to_fit = true
 minimum_font_size = 24
 
 [node name="DialogText" type="RichTextLabel" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI/DialogBox" unique_id=1654981718]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 46.0
 offset_top = 45.0
@@ -356,6 +368,7 @@ offset_bottom = 136.0
 text = "Dialogue"
 
 [node name="DialogueEdit" type="TextEdit" parent="UI/VSplit/ToolsPanel/ToolBar/Dialogue/MainDialogueTools" unique_id=1585179158]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 103.0
 offset_top = 70.0
@@ -618,5 +631,7 @@ anchor_mode = 0
 
 [connection signal="pressed" from="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer/DeleteEventButton" to="." method="_on_delete_event_button_pressed"]
 [connection signal="pressed" from="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer/AddEventButton" to="." method="_on_add_event_button_pressed"]
+[connection signal="text_changed" from="UI/VSplit/ToolsPanel/ToolBar/Dialogue/MainDialogueTools/NameEdit" to="." method="_on_name_edit_text_changed"]
+[connection signal="text_changed" from="UI/VSplit/ToolsPanel/ToolBar/Dialogue/MainDialogueTools/DialogueEdit" to="." method="_on_dialogue_edit_text_changed"]
 [connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SliderControl/SpritePositionSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SpritePositionSpinBox" to="." method="_on_spin_box_value_changed"]
