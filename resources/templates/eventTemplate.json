@@ -1,0 +1,11 @@
+{
+	"ID":0,
+	"DIALOG_NAME":"",
+	"DIALOG_TEXT":"",
+	"BACKGROUND":{
+		"ID":"",
+		"FILTER":"",
+		"SCALE":1
+	},
+	"HOLDERS":[]
+}

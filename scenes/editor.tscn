@@ -247,7 +247,6 @@ offset_right = 1778.8
 offset_bottom = 210.0
 theme_override_font_sizes/normal_font_size = 24
 text = "Example Text"
-fit_content = true
 scroll_active = false
 
 [node name="Node2D" type="Node2D" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview" unique_id=310107509]
@@ -257,9 +256,10 @@ layout_mode = 2
 
 [node name="ToolBar" type="TabContainer" parent="UI/VSplit/ToolsPanel" unique_id=238764332]
 layout_mode = 2
-current_tab = 0
+current_tab = 1
 
 [node name="Dialogue" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1208158072]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -377,7 +377,6 @@ offset_bottom = 198.0
 placeholder_text = "Your Amazing Dialogue Goes Here..."
 
 [node name="Sprites" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1249450635]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 

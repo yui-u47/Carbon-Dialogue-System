@@ -21,10 +21,10 @@ extends Node
 
 const EVENT_TEXTURE := preload("uid://dbx1ljp5fblan")
 
-var FRAME:DataFrame
-var EVENTS:Array[Series] = []
+var FRAME:Dictionary
+var EVENTS:Array[Dictionary] = []
 var EVENT_ID:int = 0
-var CURRENT_EVENT:Series 
+var CURRENT_EVENT:Dictionary
 
 func _ready():
 	tabEvents.get_popup().id_pressed.connect(ButtonPress_tabEvents)
@@ -33,6 +33,8 @@ func _ready():
 	tabHelp.get_popup().id_pressed.connect(ButtonPress_tabHelp)
 	
 	get_viewport().gui_focus_changed.connect(_on_gui_focus_changed)
+	
+	_on_add_event_button_pressed()
 
 #Tab Settings and functions
 func ButtonPress_tabEvents(id: int) -> void:
@@ -67,16 +69,46 @@ func GetFocusGridIndex() -> int:
 		
 	return -1
 
-func ChangeEvent(newEvent:Series) -> void:
-	previewDialogName.text = newEvent.values[1]
-	previewDialogText.text = newEvent.values[2]
+
+func _LoadJson(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		push_error("JSON file does not exist: %s" % path)
+		return {}
+	
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("Failed to open JSON file: %s (Error code: %d)" % [path, FileAccess.get_open_error()])
+		return {}
+	
+	var json_text := file.get_as_text()
+	file.close()
+	
+	var json := JSON.new()
+	var parse_result := json.parse(json_text)
+	if parse_result != OK:
+		push_error("JSON parse error in %s at line %d: %s" % [path, json.get_error_line(), json.get_error_message()])
+		return {}
+	
+	if json.data is Dictionary:
+		return json.data
+	else:
+		push_error("JSON root in %s is not a Dictionary (got %s)." % [path, type_string(typeof(json.data))])
+		return {}
 
 #Signals Functions
 func _on_gui_focus_changed(focus: Control) -> void:
 	if focus.get_parent() == eventGrid:
 		var index:int = GetFocusGridIndex()
 		CURRENT_EVENT = EVENTS[index]
-		ChangeEvent(CURRENT_EVENT)
+		
+		if CURRENT_EVENT["DIALOG_NAME"] == "":
+			previewDialogName.text = "Name"
+		else:
+			previewDialogName.text = CURRENT_EVENT["DIALOG_NAME"]
+		if CURRENT_EVENT["DIALOG_TEXT"] == "":
+			previewDialogText.text = "Example Text"
+		else:
+			previewDialogText.text = CURRENT_EVENT["DIALOG_TEXT"]
 
 func _on_h_slider_value_changed(value: float) -> void:
 	SpritePositionSpinBox.set_value_no_signal(value)
@@ -102,7 +134,9 @@ func _on_delete_event_button_pressed() -> void:
 
 
 func _on_add_event_button_pressed() -> void:
-	var eventTemplate := Series.new([EVENT_ID, "", "", ['000'], ["000"]], ['ID','DIALOGUE_NAME','DIALOG_TEXT','BACKGROUND','SPRITE'])
+	var eventTemplate:Dictionary = _LoadJson("res://resources/templates/eventTemplate.json")
+	eventTemplate["ID"] = EVENT_ID
+	
 	EVENTS.append(eventTemplate)
 	EVENT_ID += 1
 	
@@ -115,15 +149,24 @@ func _on_add_event_button_pressed() -> void:
 	
 	eventGrid.add_child(eventIcon)
 	eventIcon.grab_focus()
+	
+	previewDialogName.text = "Name"
+	previewDialogText.text = "Example Text"
 
 
 func _on_name_edit_text_changed(new_text: String) -> void:
-	CURRENT_EVENT.set_at("DIALOGUE_NAME", new_text)
+	CURRENT_EVENT["DIALOG_NAME"] = new_text
 	previewDialogName.text = new_text
+	
+	if new_text == "":
+		previewDialogName.text = "Name"
 
 
 func _on_dialogue_edit_text_changed() -> void:
 	var newText:String = DialogEdit.text
 	
-	CURRENT_EVENT.set_at("DIALOGUE_TEXT", newText)
-	previewDialogText.text = newText
+	if newText != "":
+		CURRENT_EVENT["DIALOG_TEXT"] = newText
+		previewDialogText.text = newText
+	else:
+		previewDialogText.text = "Example Text"
