@@ -57,7 +57,7 @@ anchors_preset = 0
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-color = Color(0.072842635, 0.072842635, 0.072842635, 1)
+color = Color(0.07450981, 0.07450981, 0.07450981, 1)
 
 [node name="Options" type="HBoxContainer" parent="UI" unique_id=2018297550]
 texture_filter = 1
@@ -132,6 +132,10 @@ popup/item_1/id = 1
 popup/item_2/text = "Github Docs"
 popup/item_2/icon = ExtResource("14_q8l03")
 popup/item_2/id = 2
+
+[node name="FileDialog" type="FileDialog" parent="UI/Options" unique_id=123244289]
+unique_name_in_owner = true
+file_mode = 2
 
 [node name="VSplit" type="VSplitContainer" parent="UI" unique_id=1956019770]
 layout_mode = 0
@@ -215,6 +219,7 @@ offset_bottom = 1200.0
 texture = ExtResource("16_5tdu1")
 
 [node name="DialogBox" type="Control" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview/GUI" unique_id=1185157845]
+z_index = 2
 anchors_preset = 0
 offset_left = 51.0
 offset_top = 810.0
@@ -250,16 +255,18 @@ text = "Example Text"
 scroll_active = false
 
 [node name="Node2D" type="Node2D" parent="UI/VSplit/HSplit/PreviewAspectRatio/SubViewportContainer/SubViewport/Preview" unique_id=310107509]
+unique_name_in_owner = true
+position = Vector2(614.4, 540)
+scale = Vector2(0.667, 0.667)
 
 [node name="ToolsPanel" type="PanelContainer" parent="UI/VSplit" unique_id=1842006974]
 layout_mode = 2
 
 [node name="ToolBar" type="TabContainer" parent="UI/VSplit/ToolsPanel" unique_id=238764332]
 layout_mode = 2
-current_tab = 1
+current_tab = 0
 
 [node name="Dialogue" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1208158072]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -352,6 +359,7 @@ offset_bottom = 28.0
 text = "Name"
 
 [node name="NameEdit" type="LineEdit" parent="UI/VSplit/ToolsPanel/ToolBar/Dialogue/MainDialogueTools" unique_id=1149603657]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 103.0
 offset_top = 5.0
@@ -377,6 +385,7 @@ offset_bottom = 198.0
 placeholder_text = "Your Amazing Dialogue Goes Here..."
 
 [node name="Sprites" type="TabBar" parent="UI/VSplit/ToolsPanel/ToolBar" unique_id=1249450635]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -391,7 +400,7 @@ theme_override_constants/separation = 4
 
 [node name="SpriteSelectionHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=345054768]
 layout_mode = 2
-theme_override_constants/separation = 235
+theme_override_constants/separation = 207
 
 [node name="SpriteSelection" type="Label" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteSelectionHBox" unique_id=198728919]
 layout_mode = 2
@@ -400,7 +409,13 @@ offset_transform_position = Vector2(4, 0)
 text = "Sprite Selection"
 
 [node name="SpriteSelectionButton" type="OptionButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteSelectionHBox" unique_id=916134436]
+unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
+selected = 0
+item_count = 1
+popup/item_0/text = "000"
+popup/item_0/id = 0
 
 [node name="SpritePositionHBox" type="HBoxContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox" unique_id=1895364920]
 layout_mode = 2
@@ -447,11 +462,13 @@ text = "Sprite Filter"
 layout_mode = 2
 
 [node name="SpriteFilterColorPicker" type="ColorPickerButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox/SpriteFiltercControl" unique_id=1643324528]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 73.0
 offset_bottom = 24.0
 
 [node name="CheckBox" type="CheckBox" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox/SpriteFiltercControl" unique_id=1002720445]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -26.0
 offset_right = -2.0
@@ -468,7 +485,9 @@ offset_transform_position = Vector2(4, 0)
 text = "Animation"
 
 [node name="AnimationSelector" type="OptionButton" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteAnimationHBox" unique_id=1826512174]
+unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 item_count = 7
 popup/item_0/text = "Dim In"
 popup/item_0/id = 0
@@ -540,7 +559,12 @@ offset_bottom = 244.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1sck")
 
 [node name="SpriteManagerGrid" type="GridContainer" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager/SpriteManagerPanel" unique_id=2090248336]
+unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 2
+theme_override_constants/h_separation = 33
+theme_override_constants/v_separation = 5
+columns = 5
 
 [node name="AddButton" type="Button" parent="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager" unique_id=788521568]
 texture_filter = 1
@@ -549,6 +573,7 @@ offset_left = 218.0
 offset_top = 244.0
 offset_right = 448.0
 offset_bottom = 275.0
+focus_mode = 0
 text = "Add"
 icon = ExtResource("20_aa8l6")
 
@@ -558,6 +583,7 @@ layout_mode = 0
 offset_top = 244.0
 offset_right = 218.0
 offset_bottom = 275.0
+focus_mode = 0
 text = "Delete"
 icon = ExtResource("21_k1sck")
 
@@ -628,9 +654,17 @@ prefix = "x"
 [node name="Camera2D" type="Camera2D" parent="Node2D" unique_id=1249503060]
 anchor_mode = 0
 
+[connection signal="file_selected" from="UI/Options/FileDialog" to="." method="_on_file_dialog_file_selected"]
 [connection signal="pressed" from="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer/DeleteEventButton" to="." method="_on_delete_event_button_pressed"]
 [connection signal="pressed" from="UI/VSplit/HSplit/EventPanel/VSplitContainer/PanelContainer/HSplitContainer/AddEventButton" to="." method="_on_add_event_button_pressed"]
 [connection signal="text_changed" from="UI/VSplit/ToolsPanel/ToolBar/Dialogue/MainDialogueTools/NameEdit" to="." method="_on_name_edit_text_changed"]
 [connection signal="text_changed" from="UI/VSplit/ToolsPanel/ToolBar/Dialogue/MainDialogueTools/DialogueEdit" to="." method="_on_dialogue_edit_text_changed"]
+[connection signal="visibility_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites" to="." method="_on_sprites_visibility_changed"]
+[connection signal="item_selected" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteSelectionHBox/SpriteSelectionButton" to="." method="_on_sprite_selection_button_item_selected"]
 [connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SliderControl/SpritePositionSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpritePositionHBox/SpritePositionSpinBox" to="." method="_on_spin_box_value_changed"]
+[connection signal="color_changed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox/SpriteFiltercControl/SpriteFilterColorPicker" to="." method="_on_sprite_filter_color_picker_color_changed"]
+[connection signal="toggled" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteFilterHBox/SpriteFiltercControl/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="item_selected" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteOptions/SpriteOptionsVBox/SpriteAnimationHBox/AnimationSelector" to="." method="_on_animation_selector_item_selected"]
+[connection signal="pressed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager/AddButton" to="." method="_on_add_button_pressed"]
+[connection signal="pressed" from="UI/VSplit/ToolsPanel/ToolBar/Sprites/SpriteManager/RemoveButton" to="." method="_on_remove_button_pressed"]

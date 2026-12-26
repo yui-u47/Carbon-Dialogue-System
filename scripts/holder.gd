@@ -1,25 +1,29 @@
 class_name Holder
 extends Node2D
 
-@onready var staticSprite: Sprite2D = $Sprite2D
-@onready var animatedSprite: AnimatedSprite2D = $AnimatedSprite2D
+var ID:int
 
-func setup(id:String, resourceFile:String, animated:bool=false) -> Holder:
-	if animated:
-		staticSprite.visible = false
-		animatedSprite.visible = true
-		
-		var SPRITE_LIST:Dictionary = _LoadJson(resourceFile)
-		animatedSprite.sprite_frames = SPRITE_LIST[id]
-		
+func _init(resourceFile:String, id:="000") -> void:
+	var SPRITE_LIST:Dictionary = _LoadJson(resourceFile)
+	
+	var newSprite := Sprite2D.new()
+	if SPRITE_LIST[id].begins_with("res://"):
+		newSprite.texture = load(SPRITE_LIST[id])
 	else:
-		animatedSprite.visible = false
-		staticSprite.visible = true
-		
-		var SPRITE_LIST:Dictionary = _LoadJson(resourceFile)
-		staticSprite.texture = SPRITE_LIST[id]
-		
-	return self
+		newSprite.texture = _load_external_texture(SPRITE_LIST[id])
+	self.add_child(newSprite)
+
+func _load_external_texture(path: String) -> ImageTexture:
+	if not FileAccess.file_exists(path):
+		push_error("Image file does not exist: %s" % path)
+		return null
+
+	var image := Image.load_from_file(path)
+	if image == null or image.is_empty():
+		push_error("Failed to load image from: %s" % path)
+		return null
+
+	return ImageTexture.create_from_image(image)
 
 func _LoadJson(path: String):
 	if not FileAccess.file_exists(path):

@@ -51,3 +51,4 @@ fit_content = true
 scroll_active = false
 
 [node name="Node2D" type="Node2D" parent="." unique_id=310107509]
+position = Vector2(960, 540)
